@@ -2,20 +2,34 @@
 
 一只用 Swift 和 AppKit 编写的 macOS 桌宠。奶蛙会在你打字时坐到电脑前，空闲时托腮思考。点一下它，还能看到大笑、跳舞、敬礼或打拳。所有动作都在本地播放，全程静音。
 
+**[下载奶蛙桌宠 1.12（ZIP，约 125 MB）](https://github.com/YOUXINYANG/naiwa-desktop-pet/releases/download/v1.12/Naiwa-1.12-macOS-arm64.zip)** · [查看发行说明](https://github.com/YOUXINYANG/naiwa-desktop-pet/releases/tag/v1.12)
+
+适用于搭载 **Apple 芯片** 的 Mac（arm64），需要 **macOS 13 或更高版本**。下载安装无需 Xcode。
+
 ![发呆、捧腹大笑与叶问起手式](窗口预览/两种动作配色.png)
 
-## 快速开始
+## 下载与安装
 
-需要搭载 Apple 芯片的 Mac、macOS 13 或更高版本，以及 Xcode 命令行工具。仓库已包含构建所需的全部动画帧和图标素材。
+1. 点击上方下载链接。双击 `Naiwa-1.12-macOS-arm64.zip` 解压。如果浏览器已自动解压，直接找到 **奶蛙.app**。
+2. 在访达中将 **奶蛙.app** 拖入「应用程序」文件夹。
+3. 从「应用程序」双击打开 **奶蛙**。首次运行时，奶蛙会出现在屏幕右下角，高约 128 点。它在普通窗口上方显示，不占程序坞，不会设置开机自启。
+
+### 首次打开时出现安全提示
+
+本版使用本地签名，未经 Apple 公证。如果 macOS 提示无法验证开发者，请先确认下载来源可信且文件完整。确认后，打开「系统设置」→「隐私与安全性」，找到关于奶蛙的提示，点「仍要打开」并按提示确认。如果系统提示应用已损坏或可能危害电脑，请停止安装。详见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+
+<details>
+<summary>如何校验下载的 ZIP 文件</summary>
+
+将 [SHA-256 校验文件](https://github.com/YOUXINYANG/naiwa-desktop-pet/releases/download/v1.12/Naiwa-1.12-macOS-arm64.zip.sha256) 与 ZIP 保存到同一文件夹，在该文件夹打开终端并运行以下命令。
 
 ```sh
-git clone https://github.com/YOUXINYANG/naiwa-desktop-pet.git
-cd naiwa-desktop-pet
-./桌面预览/build.command
-open ./奶蛙.app
+shasum -a 256 -c Naiwa-1.12-macOS-arm64.zip.sha256
 ```
 
-构建完成后，也可以在项目根目录双击 **奶蛙.app**。首次打开时，奶蛙出现在屏幕右下角，高约 128 点。它在普通窗口上方显示，不占程序坞，不会设置开机自启。
+显示 `Naiwa-1.12-macOS-arm64.zip: OK` 表示文件与发布版本一致。若校验失败，请重新下载。
+
+</details>
 
 ## 使用方法
 
@@ -92,14 +106,18 @@ open ./奶蛙.app
 
 ## 构建与测试
 
-在项目根目录运行以下命令，可构建、本地签名并测试。测试会短暂显示独立窗口，检查逐帧播放、眨眼、连点、自动恢复、位置、尺寸和菜单。
+如果想从源码构建，请先安装 Xcode 命令行工具。仓库已包含构建所需的全部动画帧和图标素材。
 
 ```sh
+git clone https://github.com/YOUXINYANG/naiwa-desktop-pet.git
+cd naiwa-desktop-pet
 ./桌面预览/build.command
-./桌面预览/test.command
+open ./奶蛙.app
 ```
 
-给两个命令都加上 `--stage`，即可在 `桌面预览/.build/` 下构建和测试，保留根目录已有的应用。
+构建脚本会在项目根目录生成本地签名的 `奶蛙.app`。运行 `./桌面预览/test.command` 会短暂显示独立测试窗口，检查逐帧播放、眨眼、连点、自动恢复、位置、尺寸和菜单。
+
+给 `build.command` 和 `test.command` 都加上 `--stage`，即可在 `桌面预览/.build/` 下构建和测试，保留根目录已有的应用。
 
 ## 可选的素材处理
 
