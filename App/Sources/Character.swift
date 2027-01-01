@@ -10,13 +10,13 @@ struct Character {
     static let standingHeight: CGFloat = 537
     private let files: [Int: URL]
 
-    init(resources: URL, originalsOnly: Bool = false) throws {
+    init(resources: URL) throws {
         var urls = [Int: URL]()
         let originals = Take.resources.union(Take.stanceSource)
         let allFrames = originals.union(Take.stance).union(Take.desk).union(Take.sit)
             .union(Take.thinkingFrames).union(Take.danceClip.frames).union(Take.saluteClip.frames)
             .union(Take.boxingClip.frames)
-        for frame in originalsOnly ? originals : allFrames {
+        for frame in allFrames {
             let isStance = Take.isStance(frame)
             let dir = resources.appendingPathComponent(Take.folder(frame))
             let url = dir.appendingPathComponent(Take.name(frame))
