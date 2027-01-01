@@ -1,0 +1,32 @@
+# macOS and local build products
+.DS_Store
+._*
+.build/
+*.app/
+*.dSYM/
+xcuserdata/
+
+# Local settings and signing credentials
+.env
+.env.*
+*.p12
+*.p8
+*.mobileprovision
+
+# Local design drafts, source footage and reference images
+/动作选片/
+/参考图/
+/参考来源与提示词.md
+/奶蛙选稿.html
+
+# Keep the previews referenced by the README
+/窗口预览/*
+!/窗口预览/两种动作配色.png
+!/窗口预览/原片捧腹笑.gif
+!/窗口预览/大笑接叶问起手式.gif
+!/窗口预览/摆臂跳舞.gif
+!/窗口预览/敬礼摇摆.gif
+!/窗口预览/托腮思考.gif
+!/窗口预览/跟随打字.gif
+!/窗口预览/街头拳击.gif
+!/窗口预览/街头拳击-半速.gif
